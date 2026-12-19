@@ -1,10 +1,22 @@
 # SecondBrain for Obsidian
 
+[![GitHub Release](https://img.shields.io/github/v/release/tianyaxiang/obsidian-secondbrain?style=flat-square)](https://github.com/tianyaxiang/obsidian-secondbrain/releases)
+[![CI](https://img.shields.io/github/actions/workflow/status/tianyaxiang/obsidian-secondbrain/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/tianyaxiang/obsidian-secondbrain/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
+[![Obsidian](https://img.shields.io/badge/Obsidian-%3E%3D1.7.2-7C3AED?style=flat-square)](https://obsidian.md)
+[![Platform](https://img.shields.io/badge/Platform-Desktop%20%26%20Mobile-2ea44f?style=flat-square)](#highlights)
+
 A PARA-based Second Brain system for Obsidian inspired by Thomas Frank's **Ultimate Brain** and Tiago Forte's **Building a Second Brain**.
 
 Everything is stored as plain Markdown notes, YAML properties, and standard [Obsidian Tasks](https://github.com/obsidian-tasks-group/obsidian-tasks) syntax. No proprietary database or vendor lock-in—your vault remains completely readable even if you disable the plugin.
 
 [中文文档](README.md)
+
+## Screenshots
+
+|                Goals & Milestones                |                   Area Overview                   |                      Mobile Support                       |
+| :----------------------------------------------: | :-----------------------------------------------: | :-------------------------------------------------------: |
+| ![Goals](docs/screenshots/secondbrain-goals.png) | ![Area](docs/screenshots/secondbrain-area-en.png) | ![Mobile](docs/screenshots/secondbrain-people-mobile.png) |
 
 ## Highlights
 
@@ -22,6 +34,31 @@ Everything is stored as plain Markdown notes, YAML properties, and standard [Obs
   - Guided Setup Wizard with existing PARA folder auto-detection & vault path autocomplete in Settings
   - Obsidian Bases `.base` view generator, Web Clipper template export, Daily Notes / Periodic Notes / Templater integration, `obsidian://secondbrain` URI capture, and standard `.ics` calendar export
 - **Performance & Accessibility**: Cross-session IndexedDB task cache, paginated rendering for 10,000+ note vaults, WCAG 2.1 AA audited with `axe-core` in both light and dark themes.
+
+## Installation
+
+### Option 1: Install via BRAT (Recommended)
+
+1. Install and enable **[BRAT](https://github.com/TfTHacker/obsidian42-brat)** from Obsidian Community Plugins.
+2. Open BRAT settings and click **Add Beta plugin**.
+3. Enter `tianyaxiang/obsidian-secondbrain` and click **Add Plugin**.
+4. Go to **Settings → Community plugins** and enable **SecondBrain**.
+
+### Option 2: Manual Installation (GitHub Releases)
+
+1. Download `main.js`, `manifest.json`, and `styles.css` from the [latest release](https://github.com/tianyaxiang/obsidian-secondbrain/releases/latest).
+2. Copy them into `<your-vault>/.obsidian/plugins/neurapress-secondbrain/`.
+3. Reload Obsidian and enable **SecondBrain** in **Settings → Community plugins**.
+
+### Option 3: Build from Source
+
+```bash
+git clone https://github.com/tianyaxiang/obsidian-secondbrain.git
+cd obsidian-secondbrain
+pnpm install
+pnpm build
+pnpm deploy:vault "<path-to-your-vault>" --enable
+```
 
 ## Code Block Embeds
 
@@ -54,6 +91,14 @@ pnpm build          # type-check + bundle main.js and styles.css
 pnpm check          # release readiness check
 ```
 
+## Contributing
+
+Bug reports, feature requests, and pull requests are welcome via [GitHub Issues](https://github.com/tianyaxiang/obsidian-secondbrain/issues):
+
+1. Fork the repository and create a feature branch (`git checkout -b feat/your-feature`).
+2. Ensure `pnpm test`, `pnpm lint`, `pnpm format:check`, and `pnpm build` pass before opening a PR.
+3. Keep `src/i18n/en.ts` and `src/i18n/zh.ts` keys in sync when adding UI copy.
+
 ## License
 
-MIT
+Released under the [MIT License](LICENSE).

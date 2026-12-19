@@ -1,10 +1,22 @@
-# SecondBrain 第二大脑
+# SecondBrain 第二大脑（Obsidian 插件）
+
+[![GitHub Release](https://img.shields.io/github/v/release/tianyaxiang/obsidian-secondbrain?style=flat-square)](https://github.com/tianyaxiang/obsidian-secondbrain/releases)
+[![CI](https://img.shields.io/github/actions/workflow/status/tianyaxiang/obsidian-secondbrain/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/tianyaxiang/obsidian-secondbrain/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
+[![Obsidian](https://img.shields.io/badge/Obsidian-%3E%3D1.7.2-7C3AED?style=flat-square)](https://obsidian.md)
+[![Platform](https://img.shields.io/badge/Platform-Desktop%20%26%20Mobile-2ea44f?style=flat-square)](#跨平台)
 
 [English Documentation](README.en.md)
 
 参照 Notion 上最受欢迎的第二大脑模版——Thomas Frank 的 **Ultimate Brain**，以及 Tiago Forte《打造第二大脑》中的 **PARA 方法**，为 Obsidian 打造的第二大脑系统。
 
 所有内容都是普通的 Markdown 笔记和属性（Properties），任务使用 [Tasks 插件](https://github.com/obsidian-tasks-group/obsidian-tasks) 的语法。不锁定格式，卸载插件后笔记依然完整可读。
+
+## 界面预览
+
+|                      目标与里程碑                       |                  领域详情（English）                  |                          移动端适配                           |
+| :-----------------------------------------------------: | :---------------------------------------------------: | :-----------------------------------------------------------: |
+| ![目标与里程碑](docs/screenshots/secondbrain-goals.png) | ![领域视图](docs/screenshots/secondbrain-area-en.png) | ![移动端视图](docs/screenshots/secondbrain-people-mobile.png) |
 
 ## 功能
 
@@ -140,9 +152,32 @@ last_contact: 2026-10-20 # 「标记已联系」写入；关联的联系记录�
 
 启用核心插件「Bases」后，在设置页「生成 Bases 视图」点「创建」，或运行同名命令，会在项目、目标、人员和笔记文件夹旁生成 `.base` 文件（如 `第二大脑/项目.base`），用 Obsidian 原生表格筛选、排序和分组。项目和目标提供全部、进行中和按状态分组三个视图；笔记按修改时间排序，并可按类型分组。已有的 `.base` 文件不会被覆盖，可以在 Obsidian 中随意调整；删除后可重新生成。
 
-## 安装
+## 安装方式
 
-把 `main.js`、`manifest.json`、`styles.css` 复制到库中的 `.obsidian/plugins/neurapress-secondbrain/`，然后在「设置 → 第三方插件」中启用。也可以用下文的部署命令一步完成。
+### 方式一：通过 BRAT 安装（推荐）
+
+1. 在 Obsidian 社区插件市场安装并启用 **[BRAT](https://github.com/TfTHacker/obsidian42-brat)**。
+2. 打开 BRAT 设置，点击 **Add Beta plugin**。
+3. 输入仓库地址：`tianyaxiang/obsidian-secondbrain`，点击 **Add Plugin**。
+4. 前往 **设置 → 第三方插件**，启用 **SecondBrain**。
+
+### 方式二：手动安装（GitHub Releases）
+
+1. 前往 [Releases 页面](https://github.com/tianyaxiang/obsidian-secondbrain/releases/latest) 下载最新版本中的 `main.js`、`manifest.json`、`styles.css`。
+2. 在你的 Obsidian 笔记库中创建目录：`.obsidian/plugins/neurapress-secondbrain/`，将上述 3 个文件复制进去。
+3. 重启 Obsidian（或点击「重新加载插件」），在 **设置 → 第三方插件** 中启用 **SecondBrain**。
+
+### 方式三：从源码构建并部署
+
+```bash
+git clone https://github.com/tianyaxiang/obsidian-secondbrain.git
+cd obsidian-secondbrain
+pnpm install
+pnpm build
+pnpm deploy:vault "<你的 Obsidian 库路径>" --enable
+```
+
+首次启用插件后，可以通过**首次启动配置向导**自动探测现有的 PARA 文件夹，或一键创建标准目录与入门示例。
 
 ## 开发
 
@@ -222,3 +257,15 @@ pnpm video                                 # 用演示数据录制带配音的�
 - 键盘：列表中上下方向键移动，空格完成，回车打开，菜单键或 Shift+F10 打开菜单；仪表盘在单独窗口中时，菜单和对话框出现在该窗口。
 
 本轮验证与实机限制见 [验证记录](docs/verification.md)，发布步骤见 [发布到社区插件](docs/release.md)，后续开发项见 [待办](docs/todo.md)，体验与性能的优化项见 [体验与性能优化待办](docs/optimization-todo.md)。
+
+## 参与贡献
+
+欢迎通过 [Issues](https://github.com/tianyaxiang/obsidian-secondbrain/issues) 反馈问题或提出改进建议，也欢迎提交 Pull Request：
+
+1. Fork 本仓库并创建特性分支（`git checkout -b feat/your-feature`）。
+2. 提交前请确保 `pnpm test`、`pnpm lint`、`pnpm format:check` 与 `pnpm build` 全部通过（CI 会在 Windows、macOS、Linux 上运行完整测试与格式校验）。
+3. 如涉及界面文案，请同步维护 `src/i18n/zh.ts` 与 `src/i18n/en.ts` 的消息键一致。
+
+## 开源协议
+
+本项目基于 [MIT License](LICENSE) 开源。

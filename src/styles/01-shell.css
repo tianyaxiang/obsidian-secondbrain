@@ -1,0 +1,282 @@
+/* SecondBrain — a dashboard that fills the pane, after Ultimate Brain. Theme variables only, so any theme and dark mode work. */
+
+.sb-view {
+  padding: 0;
+}
+
+.sb-shell {
+  padding: 20px 28px 48px;
+}
+
+.is-mobile .sb-shell {
+  padding: 12px 12px 32px;
+}
+
+/* Date, quick capture and refresh in one row; the capture bar takes the free width and wraps below when narrow. */
+.sb-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-bottom: 12px;
+}
+
+.sb-date {
+  flex: 0 0 auto;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.sb-header .sb-capture {
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+.is-mobile .sb-header {
+  gap: 12px;
+}
+
+/* The date takes a line of its own in the dashboard's header; My Day's header keeps its button beside it. */
+.is-mobile .sb-header .sb-date {
+  flex-basis: 100%;
+}
+
+.is-mobile .sb-header .sb-capture {
+  /* The row beside the refresh button, however wide the button is, so the button never wraps on its own. */
+  flex: 1 1 0;
+}
+
+/* Quick capture */
+.sb-capture {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-primary-alt);
+}
+
+.sb-capture:focus-within {
+  border-color: var(--interactive-accent);
+}
+
+.sb-capture .sb-capture-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* The date read from the text being typed, e.g. "📅 明天". */
+.sb-capture-hint {
+  flex-shrink: 0;
+}
+
+/* "Undo" in the notice after completing a task or archiving a note. */
+.sb-undo {
+  margin-left: 12px;
+}
+
+/* A reminder: the task, the note it is in, and its buttons in a row under them. */
+.sb-reminder-title {
+  font-weight: var(--font-semibold);
+}
+
+.sb-reminder-meta {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.sb-reminder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.sb-reminder-actions .sb-undo {
+  margin-left: 0;
+}
+
+.sb-segmented {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 2px;
+  border-radius: var(--radius-s);
+  background: var(--background-modifier-hover);
+}
+
+.sb-segmented button {
+  height: auto;
+  padding: 2px 10px;
+  border-radius: var(--radius-s);
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.sb-segmented button.is-active {
+  background: var(--background-primary);
+  box-shadow: var(--shadow-s);
+  color: var(--text-normal);
+}
+
+.sb-capture-text {
+  width: 100%;
+  min-height: 96px;
+  margin: 8px 0;
+  resize: vertical;
+}
+
+/* Navigation */
+/* The page navigation stays in reach while a long page scrolls. */
+.sb-nav {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 20px;
+  padding: 6px 0 8px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+}
+
+.sb-nav .sb-button {
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+}
+
+.sb-nav .sb-button.is-active {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+  font-weight: var(--font-semibold);
+}
+
+/* On phones the pages are one row that scrolls sideways, instead of rows of buttons that stay on screen. */
+.is-mobile .sb-nav {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.is-mobile .sb-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.is-mobile .sb-nav .sb-button {
+  flex-shrink: 0;
+}
+
+/* Buttons */
+.sb-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: auto;
+  padding: 4px 10px;
+  font-size: var(--font-ui-small);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.sb-button.is-icon {
+  padding: 4px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.sb-button-icon {
+  display: inline-flex;
+}
+
+/* Everything that responds to a click shows the pointing hand; Obsidian's own buttons and checkboxes keep the arrow. */
+.sb-tab,
+.sb-segmented button,
+.sb-calendar-date,
+.sb-move-here,
+.sb-undo,
+.sb-view input[type='checkbox']:not(:disabled) {
+  cursor: pointer;
+}
+
+.sb-view button:focus-visible,
+.sb-view input:focus-visible,
+.sb-view a:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 1px;
+}
+
+/* Sections */
+.sb-section {
+  margin-bottom: 28px;
+}
+
+.sb-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.sb-section-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: var(--h4-size, 1.1em);
+}
+
+.sb-section-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.sb-section-description {
+  margin-bottom: 8px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.sb-count {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--background-modifier-hover);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  font-weight: normal;
+  text-align: center;
+}
+
+.sb-empty {
+  padding: 12px;
+  border: 1px dashed var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  text-align: center;
+}
+
+/* Until the first page is drawn, e.g. while the tasks of a large vault are read. */
+.sb-loading {
+  padding: 48px 12px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  text-align: center;
+}
+
+.sb-more {
+  margin-top: 8px;
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}

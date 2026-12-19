@@ -1,0 +1,61 @@
+/* Home: section panels share each row and grow to fill it, so no column is left empty; narrow panes get one per row. */
+.sb-home {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.sb-slot {
+  min-width: 0;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-l);
+  background: var(--background-secondary);
+}
+
+.sb-home > .sb-slot {
+  flex: 1 1 400px;
+}
+
+.sb-home > .sb-slot.is-wide {
+  flex-basis: 100%;
+}
+
+.sb-slot .sb-section {
+  margin-bottom: 0;
+}
+
+.sb-slot .sb-empty {
+  padding: 20px 8px;
+  border: none;
+}
+
+.sb-more-link {
+  display: inline-block;
+  margin: 6px 8px 0;
+  color: var(--text-accent);
+  font-size: var(--font-ui-small);
+  text-decoration: none;
+}
+
+/* A page's filters on the left and its main action on the right. */
+.sb-page-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 16px;
+}
+
+.sb-page-bar .sb-tabs {
+  margin-bottom: 0;
+}
+
+/* Task board: one panel per column; few columns stretch to fill the row, many wrap. */
+.sb-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  align-items: start;
+  gap: 16px;
+}

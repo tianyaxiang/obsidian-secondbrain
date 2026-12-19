@@ -1,0 +1,153 @@
+/* Obsidian's default light theme, as far as the plugin's styles use it, and plain styles for the stand-ins of
+   obsidianShim.mjs, so the dashboard in the browser checks lays out and looks as in the app. */
+body {
+  --background-primary: #ffffff;
+  --background-primary-alt: #fafafa;
+  --background-secondary: #f6f6f6;
+  --background-modifier-border: #e0e0e0;
+  --background-modifier-hover: rgba(0, 0, 0, 0.067);
+  --text-normal: #222222;
+  --text-muted: #5c5c5c;
+  --text-faint: #ababab;
+  --text-on-accent: #ffffff;
+  --interactive-accent-hsl: 254, 80%, 68%;
+  --interactive-accent: hsl(var(--interactive-accent-hsl));
+  --text-accent: hsl(254, 80%, 60%);
+  --color-red: #e93147;
+  --color-red-rgb: 233, 49, 71;
+  --color-orange: #ec7500;
+  --color-orange-rgb: 236, 117, 0;
+  --color-green: #08b94e;
+  --color-green-rgb: 8, 185, 78;
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --radius-l: 12px;
+  --shadow-s:
+    0 1px 2px rgba(0, 0, 0, 0.028), 0 3.4px 6.7px rgba(0, 0, 0, 0.042),
+    0 15px 30px rgba(0, 0, 0, 0.07);
+  --font-ui-small: 13px;
+  --font-ui-smaller: 12px;
+  --font-semibold: 600;
+  --h4-size: 1.266em;
+  margin: 0;
+  background: var(--background-primary);
+  color: var(--text-normal);
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei',
+    'Noto Sans CJK SC', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+button {
+  padding: 4px 12px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  background: var(--background-primary);
+  color: var(--text-normal);
+  font: inherit;
+  font-size: var(--font-ui-small);
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: var(--text-accent);
+}
+
+/* Icons are not drawn by the stand-in of setIcon; a ring keeps their place. */
+[data-icon]:empty::before {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.45;
+}
+
+.test-modal {
+  position: fixed;
+  top: 48px;
+  left: 50%;
+  z-index: 10;
+  width: min(560px, 90vw);
+  padding: 16px 20px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-l);
+  background: var(--background-primary);
+  box-shadow: var(--shadow-s);
+  transform: translateX(-50%);
+}
+
+.test-modal > button[aria-label='Close dialog'] {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+.test-menu {
+  position: fixed;
+  top: 48px;
+  right: 24px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-primary);
+  box-shadow: var(--shadow-s);
+}
+
+.test-menu button {
+  border: none;
+  text-align: left;
+}
+
+.setting-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.setting-item-info {
+  flex: 1 1 auto;
+}
+
+.setting-item-control {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.setting-item-heading {
+  padding-top: 24px;
+  border-top: none;
+}
+
+.setting-item-heading .setting-item-name {
+  font-weight: var(--font-semibold);
+}
+
+.setting-item-description {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.setting-item-description:empty {
+  display: none;
+}
+
+.test-settings {
+  max-width: 760px;
+  padding: 20px 28px;
+}

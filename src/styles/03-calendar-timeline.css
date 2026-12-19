@@ -1,0 +1,271 @@
+/* Task dates: desktop drag targets and calendars that scroll within a narrow pane. */
+.sb-task[draggable='true'] {
+  cursor: grab;
+}
+
+.sb-task.is-dragging {
+  opacity: 0.4;
+}
+
+.sb-board .sb-slot.is-drop-target,
+.sb-calendar-day.is-drop-target,
+.sb-calendar-undated.is-drop-target {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: -2px;
+  background: var(--background-modifier-hover);
+}
+
+.sb-calendar-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sb-calendar-heading {
+  font-weight: var(--font-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.sb-calendar-scroll,
+.sb-timeline-scroll {
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 20px;
+  padding-bottom: 4px;
+  overflow-x: auto;
+}
+
+.sb-calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(130px, 1fr));
+  min-width: 910px;
+  border-top: 1px solid var(--background-modifier-border);
+  border-left: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+}
+
+.sb-calendar-weekday,
+.sb-calendar-day {
+  min-width: 0;
+  border-right: 1px solid var(--background-modifier-border);
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.sb-calendar-weekday {
+  padding: 8px;
+  background: var(--background-secondary);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  text-align: center;
+}
+
+.sb-calendar-day {
+  position: relative;
+  min-height: 124px;
+  padding: 4px;
+}
+
+/* "+" in the corner of a day, on hover; phones tap the date instead. */
+.sb-calendar-add {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  opacity: 0;
+}
+
+.sb-calendar-day:hover .sb-calendar-add,
+.sb-calendar-add:focus-visible {
+  opacity: 1;
+}
+
+.is-mobile .sb-calendar-add {
+  display: none;
+}
+
+.sb-calendar-day.is-outside {
+  background: var(--background-primary-alt);
+}
+
+.sb-calendar-date {
+  width: 28px;
+  height: 28px;
+  margin: 2px 4px 6px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sb-calendar-day.is-today .sb-calendar-date {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.sb-calendar-day.is-outside .sb-calendar-date {
+  color: var(--text-faint);
+}
+
+.sb-calendar .sb-task {
+  gap: 4px;
+  padding: 4px;
+  font-size: var(--font-ui-small);
+}
+
+.sb-calendar .sb-task-meta {
+  gap: 2px;
+}
+
+.sb-calendar .sb-chip {
+  padding: 0 4px;
+}
+
+.sb-calendar .sb-subtasks {
+  margin-left: 6px;
+  padding-left: 4px;
+}
+
+.sb-calendar-undated {
+  min-height: 64px;
+  padding: 8px;
+  border: 1px dashed var(--background-modifier-border);
+  border-radius: var(--radius-m);
+}
+
+/* Two months of project periods, with a shared date ruler and weekly guide lines. */
+.sb-timeline {
+  min-width: 760px;
+}
+
+.sb-timeline-row {
+  display: grid;
+  grid-template-columns: 220px minmax(540px, 1fr);
+  align-items: center;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.sb-timeline-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 10px 12px 10px 0;
+  font-size: var(--font-ui-small);
+}
+
+.sb-timeline-label .sb-link {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sb-timeline-label .sb-button {
+  flex-shrink: 0;
+}
+
+.sb-timeline-track,
+.sb-timeline-ruler {
+  position: relative;
+  min-width: 0;
+  height: 44px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--background-modifier-border) 0 1px,
+    transparent 1px var(--sb-week-width)
+  );
+}
+
+.sb-timeline-track > span {
+  display: block;
+  padding: 12px 8px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.sb-timeline-ruler {
+  height: 32px;
+}
+
+.sb-timeline-tick {
+  position: absolute;
+  top: 8px;
+  padding-left: 4px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  white-space: nowrap;
+}
+
+.sb-timeline-block {
+  position: absolute;
+  top: 7px;
+  left: var(--sb-start);
+  width: var(--sb-width);
+  min-width: 4px;
+  height: 30px;
+  padding: 4px 8px;
+  overflow: hidden;
+  border: 1px solid var(--interactive-accent);
+  border-radius: var(--radius-s);
+  background: hsla(var(--interactive-accent-hsl), 0.15);
+  box-shadow: none;
+  color: var(--text-accent);
+  font-size: var(--font-ui-small);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: grab;
+  /* Dragging a bar with a finger moves the bar instead of scrolling the timeline. */
+  touch-action: none;
+}
+
+.sb-timeline-block.is-dragging {
+  cursor: grabbing;
+  opacity: 0.85;
+}
+
+.sb-timeline-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  cursor: ew-resize;
+}
+
+.sb-timeline-handle[data-edge='start'] {
+  left: 0;
+}
+
+.sb-timeline-handle[data-edge='end'] {
+  right: 0;
+}
+
+/* Moving by tapping on phones: "Move here" appears in every place the picked item can go. */
+.sb-move-here {
+  display: none;
+}
+
+.is-moving .sb-move-here {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  border: 1px dashed var(--interactive-accent);
+  background: hsla(var(--interactive-accent-hsl), 0.1);
+  color: var(--text-accent);
+  font-size: var(--font-ui-small);
+}
+
+.is-picked {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: -2px;
+}
+
+.sb-card-move {
+  display: flex;
+  justify-content: flex-end;
+}

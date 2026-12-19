@@ -1,0 +1,385 @@
+/* SecondBrain v1.0 feature modules: inline editing, subtasks, capture suggestions, filters, focus timer, onboarding, embeds & note header */
+
+/* Quick capture enhanced hints & #Project autocomplete */
+.sb-capture {
+  position: relative;
+}
+
+.sb-capture-hints {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.sb-capture-chip.is-dismissible {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  transition: opacity 120ms ease;
+}
+
+.sb-capture-chip.is-dismissible:hover {
+  opacity: 0.78;
+}
+
+.sb-capture-suggest {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-primary);
+  box-shadow: var(--shadow-s);
+}
+
+.sb-suggest-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 6px 10px;
+  border: none;
+  border-radius: var(--radius-s);
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-normal);
+  text-align: left;
+  cursor: pointer;
+}
+
+.sb-suggest-item:hover,
+.sb-suggest-item.is-selected {
+  background: var(--background-modifier-hover);
+}
+
+/* Keep mobile and narrow-pane headers compact and single-row alongside refresh */
+.is-mobile .sb-header-desktop-btn {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .sb-header-desktop-btn {
+    display: none;
+  }
+}
+
+/* Focus timer persistent banner */
+.sb-focus-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  border: 1px solid var(--interactive-accent);
+  border-radius: var(--radius-m);
+  background: var(--background-primary-alt);
+}
+
+.sb-focus-badge {
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-semibold);
+  color: var(--text-accent);
+}
+
+.sb-focus-task {
+  flex: 1 1 180px;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-normal);
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.sb-focus-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Onboarding cold-start banner */
+.sb-onboarding-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  border: 1px solid var(--background-modifier-border);
+  border-left: 3px solid var(--interactive-accent);
+  border-radius: var(--radius-m);
+  background: var(--background-primary-alt);
+}
+
+.sb-onboarding-title {
+  font-weight: var(--font-semibold);
+  margin-bottom: 2px;
+}
+
+.sb-onboarding-desc {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.sb-onboarding-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Task subtask fold toggle & manual drag reorder indicators */
+.sb-subtask-fold {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  color: var(--text-muted);
+}
+
+.sb-task.is-drop-before {
+  box-shadow: inset 0 2px 0 var(--interactive-accent);
+}
+
+.sb-task.is-drop-after {
+  box-shadow: inset 0 -2px 0 var(--interactive-accent);
+}
+
+/* Daily overload gentle hint */
+.sb-overload-hint {
+  margin: 6px 0 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius-s);
+  border-left: 3px solid var(--color-orange);
+  background: var(--background-primary-alt);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+/* Task edit modal */
+.sb-task-edit-modal .sb-edit-desc {
+  width: 100%;
+  margin-bottom: 12px;
+  font-size: var(--font-ui-medium);
+}
+
+.sb-edit-subtasks {
+  margin: 12px 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.sb-edit-subtasks-title {
+  font-weight: var(--font-semibold);
+  margin-bottom: 6px;
+}
+
+.sb-edit-subtasks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.sb-edit-subtask-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sb-edit-subtask-row.is-done span {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.sb-edit-subtask-add {
+  display: flex;
+  gap: 6px;
+}
+
+.sb-edit-subtask-add input {
+  flex: 1;
+}
+
+/* Multi-dimensional filter panel & saved custom views */
+.sb-filter-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-primary-alt);
+}
+
+.sb-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sb-select {
+  max-width: 180px;
+  font-size: var(--font-ui-small);
+}
+
+.sb-filter-tag {
+  max-width: 140px;
+}
+
+.sb-saved-views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sb-saved-view {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  background: var(--background-primary);
+  overflow: hidden;
+}
+
+.sb-saved-view-btn,
+.sb-saved-view-del {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  padding: 3px 8px;
+  font-size: var(--font-ui-small);
+  cursor: pointer;
+}
+
+.sb-saved-view-del {
+  padding: 3px 6px;
+  color: var(--text-muted);
+}
+
+.sb-saved-view-del:hover {
+  color: var(--text-error);
+}
+
+/* Calendar week view */
+.sb-calendar.is-week .sb-calendar-day {
+  min-height: 220px;
+}
+
+/* Settings quick category tabs */
+.sb-settings-tabs {
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+/* Quick Jump modal */
+.sb-jump-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sb-jump-title {
+  font-weight: var(--font-medium);
+}
+
+.sb-jump-sub {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+}
+
+/* Shortcuts cheatsheet modal */
+.sb-shortcuts-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sb-shortcut-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.sb-kbd {
+  display: inline-block;
+  padding: 2px 7px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  background: var(--background-primary-alt);
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-smaller);
+}
+
+/* Code block embed */
+.sb-embed {
+  padding: 12px 14px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-primary-alt);
+}
+
+.sb-embed-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.sb-embed-title {
+  font-weight: var(--font-semibold);
+}
+
+.sb-embed-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+}
+
+/* Contextual header in project / goal / area / resource / person notes */
+.sb-note-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  background: var(--background-primary-alt);
+}
+
+.sb-note-header-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sb-note-header-meta .sb-progress {
+  width: 90px;
+}
+
+.sb-note-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}

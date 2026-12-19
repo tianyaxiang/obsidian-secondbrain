@@ -1,0 +1,10 @@
+{
+  "id": "neurapress-secondbrain",
+  "name": "SecondBrain",
+  "version": "0.3.0",
+  "minAppVersion": "1.7.2",
+  "description": "参照 Notion Ultimate Brain 打造的第二大脑：PARA 项目/领域/资源、我的一天与任务、快速记录与收件箱整理、归档和每周回顾。",
+  "author": "NeuraPress",
+  "authorUrl": "https://neurapress.com",
+  "isDesktopOnly": false
+}

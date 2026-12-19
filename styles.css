@@ -1,0 +1,1833 @@
+/* SecondBrain — a dashboard that fills the pane, after Ultimate Brain. Theme variables only, so any theme and dark mode work. */
+
+.sb-view {
+  padding: 0;
+}
+
+.sb-shell {
+  padding: 20px 28px 48px;
+}
+
+.is-mobile .sb-shell {
+  padding: 12px 12px 32px;
+}
+
+/* Date, quick capture and refresh in one row; the capture bar takes the free width and wraps below when narrow. */
+.sb-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-bottom: 12px;
+}
+
+.sb-date {
+  flex: 0 0 auto;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.sb-header .sb-capture {
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+.is-mobile .sb-header {
+  gap: 12px;
+}
+
+/* The date takes a line of its own in the dashboard's header; My Day's header keeps its button beside it. */
+.is-mobile .sb-header .sb-date {
+  flex-basis: 100%;
+}
+
+.is-mobile .sb-header .sb-capture {
+  /* The row beside the refresh button, however wide the button is, so the button never wraps on its own. */
+  flex: 1 1 0;
+}
+
+/* Quick capture */
+.sb-capture {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-primary-alt);
+}
+
+.sb-capture:focus-within {
+  border-color: var(--interactive-accent);
+}
+
+.sb-capture .sb-capture-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* The date read from the text being typed, e.g. "📅 明天". */
+.sb-capture-hint {
+  flex-shrink: 0;
+}
+
+/* "Undo" in the notice after completing a task or archiving a note. */
+.sb-undo {
+  margin-left: 12px;
+}
+
+/* A reminder: the task, the note it is in, and its buttons in a row under them. */
+.sb-reminder-title {
+  font-weight: var(--font-semibold);
+}
+
+.sb-reminder-meta {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.sb-reminder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.sb-reminder-actions .sb-undo {
+  margin-left: 0;
+}
+
+.sb-segmented {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 2px;
+  border-radius: var(--radius-s);
+  background: var(--background-modifier-hover);
+}
+
+.sb-segmented button {
+  height: auto;
+  padding: 2px 10px;
+  border-radius: var(--radius-s);
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.sb-segmented button.is-active {
+  background: var(--background-primary);
+  box-shadow: var(--shadow-s);
+  color: var(--text-normal);
+}
+
+.sb-capture-text {
+  width: 100%;
+  min-height: 96px;
+  margin: 8px 0;
+  resize: vertical;
+}
+
+/* Navigation */
+/* The page navigation stays in reach while a long page scrolls. */
+.sb-nav {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 20px;
+  padding: 6px 0 8px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+}
+
+.sb-nav .sb-button {
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+}
+
+.sb-nav .sb-button.is-active {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+  font-weight: var(--font-semibold);
+}
+
+/* On phones the pages are one row that scrolls sideways, instead of rows of buttons that stay on screen. */
+.is-mobile .sb-nav {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.is-mobile .sb-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.is-mobile .sb-nav .sb-button {
+  flex-shrink: 0;
+}
+
+/* Buttons */
+.sb-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: auto;
+  padding: 4px 10px;
+  font-size: var(--font-ui-small);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.sb-button.is-icon {
+  padding: 4px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.sb-button-icon {
+  display: inline-flex;
+}
+
+/* Everything that responds to a click shows the pointing hand; Obsidian's own buttons and checkboxes keep the arrow. */
+.sb-tab,
+.sb-segmented button,
+.sb-calendar-date,
+.sb-move-here,
+.sb-undo,
+.sb-view input[type='checkbox']:not(:disabled) {
+  cursor: pointer;
+}
+
+.sb-view button:focus-visible,
+.sb-view input:focus-visible,
+.sb-view a:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 1px;
+}
+
+/* Sections */
+.sb-section {
+  margin-bottom: 28px;
+}
+
+.sb-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.sb-section-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: var(--h4-size, 1.1em);
+}
+
+.sb-section-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.sb-section-description {
+  margin-bottom: 8px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.sb-count {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--background-modifier-hover);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  font-weight: normal;
+  text-align: center;
+}
+
+.sb-empty {
+  padding: 12px;
+  border: 1px dashed var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  text-align: center;
+}
+
+/* Until the first page is drawn, e.g. while the tasks of a large vault are read. */
+.sb-loading {
+  padding: 48px 12px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  text-align: center;
+}
+
+.sb-more {
+  margin-top: 8px;
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}
+
+/* Home: section panels share each row and grow to fill it, so no column is left empty; narrow panes get one per row. */
+.sb-home {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.sb-slot {
+  min-width: 0;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-l);
+  background: var(--background-secondary);
+}
+
+.sb-home > .sb-slot {
+  flex: 1 1 400px;
+}
+
+.sb-home > .sb-slot.is-wide {
+  flex-basis: 100%;
+}
+
+.sb-slot .sb-section {
+  margin-bottom: 0;
+}
+
+.sb-slot .sb-empty {
+  padding: 20px 8px;
+  border: none;
+}
+
+.sb-more-link {
+  display: inline-block;
+  margin: 6px 8px 0;
+  color: var(--text-accent);
+  font-size: var(--font-ui-small);
+  text-decoration: none;
+}
+
+/* A page's filters on the left and its main action on the right. */
+.sb-page-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 16px;
+}
+
+.sb-page-bar .sb-tabs {
+  margin-bottom: 0;
+}
+
+/* Task board: one panel per column; few columns stretch to fill the row, many wrap. */
+.sb-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+/* Task dates: desktop drag targets and calendars that scroll within a narrow pane. */
+.sb-task[draggable='true'] {
+  cursor: grab;
+}
+
+.sb-task.is-dragging {
+  opacity: 0.4;
+}
+
+.sb-board .sb-slot.is-drop-target,
+.sb-calendar-day.is-drop-target,
+.sb-calendar-undated.is-drop-target {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: -2px;
+  background: var(--background-modifier-hover);
+}
+
+.sb-calendar-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sb-calendar-heading {
+  font-weight: var(--font-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.sb-calendar-scroll,
+.sb-timeline-scroll {
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 20px;
+  padding-bottom: 4px;
+  overflow-x: auto;
+}
+
+.sb-calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(130px, 1fr));
+  min-width: 910px;
+  border-top: 1px solid var(--background-modifier-border);
+  border-left: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+}
+
+.sb-calendar-weekday,
+.sb-calendar-day {
+  min-width: 0;
+  border-right: 1px solid var(--background-modifier-border);
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.sb-calendar-weekday {
+  padding: 8px;
+  background: var(--background-secondary);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  text-align: center;
+}
+
+.sb-calendar-day {
+  position: relative;
+  min-height: 124px;
+  padding: 4px;
+}
+
+/* "+" in the corner of a day, on hover; phones tap the date instead. */
+.sb-calendar-add {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  opacity: 0;
+}
+
+.sb-calendar-day:hover .sb-calendar-add,
+.sb-calendar-add:focus-visible {
+  opacity: 1;
+}
+
+.is-mobile .sb-calendar-add {
+  display: none;
+}
+
+.sb-calendar-day.is-outside {
+  background: var(--background-primary-alt);
+}
+
+.sb-calendar-date {
+  width: 28px;
+  height: 28px;
+  margin: 2px 4px 6px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sb-calendar-day.is-today .sb-calendar-date {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.sb-calendar-day.is-outside .sb-calendar-date {
+  color: var(--text-faint);
+}
+
+.sb-calendar .sb-task {
+  gap: 4px;
+  padding: 4px;
+  font-size: var(--font-ui-small);
+}
+
+.sb-calendar .sb-task-meta {
+  gap: 2px;
+}
+
+.sb-calendar .sb-chip {
+  padding: 0 4px;
+}
+
+.sb-calendar .sb-subtasks {
+  margin-left: 6px;
+  padding-left: 4px;
+}
+
+.sb-calendar-undated {
+  min-height: 64px;
+  padding: 8px;
+  border: 1px dashed var(--background-modifier-border);
+  border-radius: var(--radius-m);
+}
+
+/* Two months of project periods, with a shared date ruler and weekly guide lines. */
+.sb-timeline {
+  min-width: 760px;
+}
+
+.sb-timeline-row {
+  display: grid;
+  grid-template-columns: 220px minmax(540px, 1fr);
+  align-items: center;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.sb-timeline-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 10px 12px 10px 0;
+  font-size: var(--font-ui-small);
+}
+
+.sb-timeline-label .sb-link {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sb-timeline-label .sb-button {
+  flex-shrink: 0;
+}
+
+.sb-timeline-track,
+.sb-timeline-ruler {
+  position: relative;
+  min-width: 0;
+  height: 44px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--background-modifier-border) 0 1px,
+    transparent 1px var(--sb-week-width)
+  );
+}
+
+.sb-timeline-track > span {
+  display: block;
+  padding: 12px 8px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.sb-timeline-ruler {
+  height: 32px;
+}
+
+.sb-timeline-tick {
+  position: absolute;
+  top: 8px;
+  padding-left: 4px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  white-space: nowrap;
+}
+
+.sb-timeline-block {
+  position: absolute;
+  top: 7px;
+  left: var(--sb-start);
+  width: var(--sb-width);
+  min-width: 4px;
+  height: 30px;
+  padding: 4px 8px;
+  overflow: hidden;
+  border: 1px solid var(--interactive-accent);
+  border-radius: var(--radius-s);
+  background: hsla(var(--interactive-accent-hsl), 0.15);
+  box-shadow: none;
+  color: var(--text-accent);
+  font-size: var(--font-ui-small);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: grab;
+  /* Dragging a bar with a finger moves the bar instead of scrolling the timeline. */
+  touch-action: none;
+}
+
+.sb-timeline-block.is-dragging {
+  cursor: grabbing;
+  opacity: 0.85;
+}
+
+.sb-timeline-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  cursor: ew-resize;
+}
+
+.sb-timeline-handle[data-edge='start'] {
+  left: 0;
+}
+
+.sb-timeline-handle[data-edge='end'] {
+  right: 0;
+}
+
+/* Moving by tapping on phones: "Move here" appears in every place the picked item can go. */
+.sb-move-here {
+  display: none;
+}
+
+.is-moving .sb-move-here {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  border: 1px dashed var(--interactive-accent);
+  background: hsla(var(--interactive-accent-hsl), 0.1);
+  color: var(--text-accent);
+  font-size: var(--font-ui-small);
+}
+
+.is-picked {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: -2px;
+}
+
+.sb-card-move {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Kanban: one column per status side by side, filling the width; a narrow pane scrolls sideways like Notion boards. */
+.sb-kanban {
+  display: grid;
+  grid-auto-columns: minmax(260px, 1fr);
+  grid-auto-flow: column;
+  align-items: start;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 8px;
+  overflow-x: auto;
+}
+
+.sb-kanban-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 180px;
+  padding: 12px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-l);
+  background: var(--background-secondary);
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.sb-kanban-column.is-drop-target {
+  border-color: var(--interactive-accent);
+  background: hsla(var(--interactive-accent-hsl), 0.08);
+}
+
+.sb-kanban-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sb-kanban-title {
+  font-weight: var(--font-semibold);
+}
+
+.sb-kanban-header .sb-button {
+  margin-left: auto;
+}
+
+.sb-kanban-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sb-kanban-card[draggable='true'] {
+  cursor: grab;
+}
+
+.sb-kanban-card.is-dragging {
+  opacity: 0.4;
+}
+
+.sb-kanban-empty {
+  padding: 16px 8px;
+  border: 1px dashed var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  text-align: center;
+}
+
+/* A main column with a narrower side column; they stack in a narrow pane. */
+.sb-columns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.sb-column-main {
+  flex: 2 1 480px;
+  min-width: 0;
+}
+
+.sb-column-side {
+  display: flex;
+  flex: 1 1 300px;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.sb-stats {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.sb-stat-value {
+  color: var(--text-normal);
+  font-weight: var(--font-semibold);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.sb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+/* Chips */
+.sb-chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 0 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--background-modifier-hover);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  line-height: 1.8;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sb-chip.is-accent {
+  background: hsla(var(--interactive-accent-hsl), 0.15);
+  color: var(--text-accent);
+}
+
+.sb-chip.is-success {
+  background: rgba(var(--color-green-rgb), 0.15);
+  color: var(--color-green);
+}
+
+.sb-chip.is-warning {
+  background: rgba(var(--color-orange-rgb), 0.15);
+  color: var(--color-orange);
+}
+
+.sb-chip.is-danger {
+  background: rgba(var(--color-red-rgb), 0.15);
+  color: var(--color-red);
+}
+
+/* A date under a task: clicking it picks another date. */
+/* Coloured chip text at 4.5:1 or more on its tint: no lighter than L 0.48 in light themes, no darker than L 0.72 in
+   dark ones, keeping its hue; Obsidian's colours in dark mode pass as they are. */
+@supports (color: oklch(from red l c h)) {
+  .theme-light .sb-chip.is-accent {
+    color: oklch(from var(--text-accent) min(l, 0.48) c h);
+  }
+
+  .theme-light .sb-chip.is-success {
+    color: oklch(from var(--color-green) min(l, 0.48) c h);
+  }
+
+  .theme-light .sb-chip.is-warning {
+    color: oklch(from var(--color-orange) min(l, 0.48) c h);
+  }
+
+  .theme-light .sb-chip.is-danger {
+    color: oklch(from var(--color-red) min(l, 0.48) c h);
+  }
+
+  .theme-dark .sb-chip.is-accent {
+    color: oklch(from var(--text-accent) max(l, 0.72) c h);
+  }
+
+  .theme-dark .sb-chip.is-success {
+    color: oklch(from var(--color-green) max(l, 0.72) c h);
+  }
+
+  .theme-dark .sb-chip.is-warning {
+    color: oklch(from var(--color-orange) max(l, 0.72) c h);
+  }
+
+  .theme-dark .sb-chip.is-danger {
+    color: oklch(from var(--color-red) max(l, 0.72) c h);
+  }
+}
+
+.sb-chip.is-date {
+  cursor: pointer;
+}
+
+.sb-chip.is-date:hover {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.sb-chip.is-date:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 1px;
+}
+
+/* Tasks */
+.sb-task-list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Notes are sorted by recency, so they can flow into columns on wide panes. */
+.sb-note-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  column-gap: 16px;
+}
+
+.sb-task,
+.sb-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: var(--radius-s);
+}
+
+.sb-task:hover,
+.sb-note:hover {
+  background: var(--background-modifier-hover);
+}
+
+.sb-task-check {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* Processing several inbox items at once */
+.sb-select-check {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.sb-task.is-selected,
+.sb-note.is-selected {
+  background: hsla(var(--interactive-accent-hsl), 0.1);
+}
+
+.sb-batch-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 6px 8px;
+  border-radius: var(--radius-s);
+  background: var(--background-secondary);
+}
+
+.sb-batch-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.sb-batch-count {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.sb-batch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.sb-task-body,
+.sb-note-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.sb-task-text {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.sb-task.is-done .sb-task-text {
+  color: var(--text-faint);
+  text-decoration: line-through;
+}
+
+/* A task waiting for another one to be done. */
+.sb-task.is-blocked .sb-task-text {
+  color: var(--text-muted);
+}
+
+.sb-task-meta,
+.sb-note-meta,
+.sb-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.sb-task-actions,
+.sb-note-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2px;
+}
+
+/* Row actions appear on hover where there is a mouse; touch screens always show them. */
+@media (hover: hover) {
+  .sb-task-actions,
+  .sb-note-actions {
+    opacity: 0;
+  }
+
+  .sb-task:hover .sb-task-actions,
+  .sb-task:focus-within .sb-task-actions,
+  .sb-note:hover .sb-note-actions,
+  .sb-note:focus-within .sb-note-actions {
+    opacity: 1;
+  }
+}
+
+/* Fingers need bigger targets than the mouse for the buttons of rows and cards. */
+.is-mobile
+  :is(.sb-task-actions, .sb-note-actions, .sb-card-header, .sb-card-move)
+  .sb-button.is-icon {
+  justify-content: center;
+  min-width: 36px;
+  min-height: 36px;
+}
+
+/* Notes */
+.sb-note-title,
+.sb-link,
+.sb-card-title {
+  color: var(--text-normal);
+  text-decoration: none;
+}
+
+.sb-note-title:hover,
+.sb-link:hover,
+.sb-card-title:hover {
+  color: var(--text-accent);
+}
+
+.sb-note-time {
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}
+
+/* The first lines of a note, e.g. today's daily note on the home page, rendered as in reading view but compact */
+.sb-excerpt {
+  margin: 6px 0 8px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  overflow-wrap: anywhere;
+}
+
+.sb-excerpt > * {
+  margin-block: 4px;
+}
+
+.sb-excerpt > :first-child {
+  margin-top: 0;
+}
+
+.sb-excerpt > :last-child {
+  margin-bottom: 0;
+}
+
+.sb-excerpt :is(h1, h2, h3, h4, h5, h6) {
+  font-size: 1em;
+}
+
+.sb-excerpt img,
+.sb-excerpt .markdown-embed {
+  max-height: 160px;
+}
+
+.sb-excerpt .markdown-embed {
+  overflow: hidden;
+}
+
+/* Cards */
+.sb-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 12px;
+}
+
+.sb-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-primary);
+}
+
+.sb-card-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sb-card-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: var(--font-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sb-card .sb-card-meta {
+  margin-top: 0;
+}
+
+.sb-card-hint {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.sb-card-links {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--font-ui-small);
+}
+
+.sb-card > .sb-button {
+  align-self: flex-start;
+  padding: 2px 6px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+}
+
+/* Progress */
+.sb-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sb-progress-track {
+  flex: 1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--background-modifier-border);
+}
+
+.sb-progress-fill {
+  width: var(--sb-progress, 0%);
+  height: 100%;
+  border-radius: 3px;
+  background: var(--interactive-accent);
+}
+
+.sb-progress-label {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tabs */
+.sb-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.sb-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: auto;
+  padding: 4px 10px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  font-size: var(--font-ui-small);
+}
+
+.sb-tab.is-active {
+  border-color: var(--interactive-accent);
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+/* Text on the accent reads at 4.5:1 or more: the selected tab takes a deeper shade of the accent behind white text,
+   whatever accent color is chosen. */
+@supports (color: oklch(from red l c h)) {
+  .sb-tab.is-active {
+    border-color: oklch(from var(--interactive-accent) min(l, 0.5) min(c, 0.2) h);
+    background: oklch(from var(--interactive-accent) min(l, 0.5) min(c, 0.2) h);
+    color: #fff;
+  }
+}
+
+.sb-tab.is-active .sb-count {
+  background: rgba(255, 255, 255, 0.25);
+  color: inherit;
+}
+
+/* Archive */
+.sb-archive summary {
+  margin-bottom: 8px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+/* Weekly review */
+.sb-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sb-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+}
+
+.sb-step-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.sb-step-title {
+  font-weight: var(--font-semibold);
+}
+
+.sb-step.is-done .sb-step-title {
+  color: var(--text-faint);
+  text-decoration: line-through;
+}
+
+.sb-step-description {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+/* Dialogs */
+.sb-subtasks {
+  margin-left: 16px;
+  padding-left: 10px;
+  border-left: 2px solid var(--background-modifier-border);
+}
+
+.sb-search {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.sb-more-button {
+  margin-top: 12px;
+}
+
+/* A day of the calendar is narrow: its "Show more" is a small line under its tasks. */
+.sb-calendar-day .sb-more-button {
+  width: 100%;
+  margin-top: 4px;
+  padding: 2px 4px;
+  font-size: var(--font-ui-smaller);
+}
+
+/* "Show more" for task columns sits below the whole board. */
+.sb-board + .sb-more-button {
+  margin-top: 16px;
+}
+
+.sb-goal-project {
+  min-width: 0;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  padding: 8px;
+}
+
+.sb-goal-project > .sb-card {
+  border: 0;
+}
+
+.sb-modal-description {
+  margin-top: 0;
+  color: var(--text-muted);
+}
+
+/* Project page: tasks by the sections of the project note, and a line to add one. */
+.sb-task-input {
+  margin: 12px 0 4px;
+}
+
+.sb-project-group + .sb-project-group {
+  margin-top: 12px;
+}
+
+.sb-project-heading {
+  margin: 8px 8px 2px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-semibold);
+}
+
+.sb-section .sb-archive {
+  margin-top: 12px;
+}
+
+/* People: their actions in one row, wrapping in a narrow pane. */
+.sb-person-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+/* Reviews: looking back on another month or year. */
+.sb-review-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sb-review-key {
+  min-width: 5em;
+  font-weight: var(--font-semibold);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* Stat tiles: the label, the number in proportional figures, and the change against the period before. */
+.sb-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 120px), 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.sb-tile {
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-primary);
+}
+
+.sb-tile-label,
+.sb-tile-delta {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.sb-tile-value {
+  font-size: 1.6em;
+  font-weight: var(--font-semibold);
+  line-height: 1.3;
+}
+
+.sb-tile-delta.is-up {
+  color: var(--color-green);
+}
+
+.sb-tile-delta.is-down {
+  color: var(--color-orange);
+}
+
+/* The tasks completed per day or month: thin columns from one baseline, rounded at the top, 2px apart. */
+.sb-chart {
+  margin: 0 0 16px;
+}
+
+.sb-chart figcaption {
+  margin-bottom: 8px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.sb-chart-plot,
+.sb-chart-axis {
+  display: flex;
+  gap: 2px;
+}
+
+/* Room above the columns for the label of the highest one. */
+.sb-chart-plot {
+  height: 112px;
+  padding-top: 18px;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.sb-chart-col {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.sb-chart-bar {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 24px;
+  height: var(--sb-bar);
+  min-height: 2px;
+  border-radius: 4px 4px 0 0;
+  background: var(--interactive-accent);
+}
+
+/* The accent's hue at 3:1 or more on the surface, whatever accent color is chosen: no lighter than L 0.6 in light
+   mode, where greens are the brightest at a lightness, and no darker in dark mode, with a dark accent's chroma
+   bounded so it stays in sRGB and keeps the lightness asked for. Obsidian's default accent is unchanged in dark mode
+   and a shade darker in light mode. */
+@supports (color: oklch(from red l c h)) {
+  .theme-light .sb-chart-bar {
+    background: oklch(from var(--interactive-accent) min(l, 0.6) c h);
+  }
+
+  .theme-dark .sb-chart-bar {
+    background: oklch(
+      from var(--interactive-accent) max(l, 0.6) min(c, 0.2 + max(0, l - 0.6) * 10) h
+    );
+  }
+}
+
+.sb-chart-col:hover .sb-chart-bar {
+  opacity: 0.75;
+}
+
+.sb-chart-value {
+  color: var(--text-normal);
+  font-size: var(--font-ui-smaller);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+.sb-chart-tick {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 1.6em;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+/* A label is centred under its column, without being cut off by the neighbouring empty ones. */
+.sb-chart-tick span {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sb-chart-tick:first-child span {
+  left: 0;
+  transform: none;
+}
+
+.sb-chart-table summary {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  cursor: pointer;
+}
+
+.sb-chart-table table {
+  width: 100%;
+  margin-top: 6px;
+  font-size: var(--font-ui-small);
+}
+
+.sb-chart-table :is(th, td) {
+  padding: 2px 6px;
+  text-align: left;
+}
+
+.sb-chart-table :is(th, td):last-child {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* The notes where the most tasks were completed, with their numbers. */
+.sb-review-top {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 16px;
+  font-size: var(--font-ui-small);
+}
+
+/* My Day in a sidebar: narrow, so the date and the button share a row above the list. */
+.sb-today {
+  padding: 8px 12px 24px;
+}
+
+.sb-today-header,
+.sb-today-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sb-today-title {
+  justify-content: flex-start;
+  margin: 12px 0 4px;
+  font-weight: var(--font-semibold);
+}
+
+.sb-today .sb-task-input {
+  margin-top: 8px;
+}
+
+/* A goal's milestones and projects, set apart from the goal's progress above them. */
+[data-goal] > .sb-section {
+  margin-top: 20px;
+}
+
+/* SecondBrain v1.0 feature modules: inline editing, subtasks, capture suggestions, filters, focus timer, onboarding, embeds & note header */
+
+/* Quick capture enhanced hints & #Project autocomplete */
+.sb-capture {
+  position: relative;
+}
+
+.sb-capture-hints {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.sb-capture-chip.is-dismissible {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  transition: opacity 120ms ease;
+}
+
+.sb-capture-chip.is-dismissible:hover {
+  opacity: 0.78;
+}
+
+.sb-capture-suggest {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-primary);
+  box-shadow: var(--shadow-s);
+}
+
+.sb-suggest-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 6px 10px;
+  border: none;
+  border-radius: var(--radius-s);
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-normal);
+  text-align: left;
+  cursor: pointer;
+}
+
+.sb-suggest-item:hover,
+.sb-suggest-item.is-selected {
+  background: var(--background-modifier-hover);
+}
+
+/* Keep mobile and narrow-pane headers compact and single-row alongside refresh */
+.is-mobile .sb-header-desktop-btn {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .sb-header-desktop-btn {
+    display: none;
+  }
+}
+
+/* Focus timer persistent banner */
+.sb-focus-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  border: 1px solid var(--interactive-accent);
+  border-radius: var(--radius-m);
+  background: var(--background-primary-alt);
+}
+
+.sb-focus-badge {
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-semibold);
+  color: var(--text-accent);
+}
+
+.sb-focus-task {
+  flex: 1 1 180px;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-normal);
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.sb-focus-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Onboarding cold-start banner */
+.sb-onboarding-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  border: 1px solid var(--background-modifier-border);
+  border-left: 3px solid var(--interactive-accent);
+  border-radius: var(--radius-m);
+  background: var(--background-primary-alt);
+}
+
+.sb-onboarding-title {
+  font-weight: var(--font-semibold);
+  margin-bottom: 2px;
+}
+
+.sb-onboarding-desc {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.sb-onboarding-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Task subtask fold toggle & manual drag reorder indicators */
+.sb-subtask-fold {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  color: var(--text-muted);
+}
+
+.sb-task.is-drop-before {
+  box-shadow: inset 0 2px 0 var(--interactive-accent);
+}
+
+.sb-task.is-drop-after {
+  box-shadow: inset 0 -2px 0 var(--interactive-accent);
+}
+
+/* Daily overload gentle hint */
+.sb-overload-hint {
+  margin: 6px 0 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius-s);
+  border-left: 3px solid var(--color-orange);
+  background: var(--background-primary-alt);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+/* Task edit modal */
+.sb-task-edit-modal .sb-edit-desc {
+  width: 100%;
+  margin-bottom: 12px;
+  font-size: var(--font-ui-medium);
+}
+
+.sb-edit-subtasks {
+  margin: 12px 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.sb-edit-subtasks-title {
+  font-weight: var(--font-semibold);
+  margin-bottom: 6px;
+}
+
+.sb-edit-subtasks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.sb-edit-subtask-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sb-edit-subtask-row.is-done span {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.sb-edit-subtask-add {
+  display: flex;
+  gap: 6px;
+}
+
+.sb-edit-subtask-add input {
+  flex: 1;
+}
+
+/* Multi-dimensional filter panel & saved custom views */
+.sb-filter-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-primary-alt);
+}
+
+.sb-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sb-select {
+  max-width: 180px;
+  font-size: var(--font-ui-small);
+}
+
+.sb-filter-tag {
+  max-width: 140px;
+}
+
+.sb-saved-views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sb-saved-view {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  background: var(--background-primary);
+  overflow: hidden;
+}
+
+.sb-saved-view-btn,
+.sb-saved-view-del {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  padding: 3px 8px;
+  font-size: var(--font-ui-small);
+  cursor: pointer;
+}
+
+.sb-saved-view-del {
+  padding: 3px 6px;
+  color: var(--text-muted);
+}
+
+.sb-saved-view-del:hover {
+  color: var(--text-error);
+}
+
+/* Calendar week view */
+.sb-calendar.is-week .sb-calendar-day {
+  min-height: 220px;
+}
+
+/* Settings quick category tabs */
+.sb-settings-tabs {
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+/* Quick Jump modal */
+.sb-jump-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sb-jump-title {
+  font-weight: var(--font-medium);
+}
+
+.sb-jump-sub {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+}
+
+/* Shortcuts cheatsheet modal */
+.sb-shortcuts-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sb-shortcut-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.sb-kbd {
+  display: inline-block;
+  padding: 2px 7px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  background: var(--background-primary-alt);
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-smaller);
+}
+
+/* Code block embed */
+.sb-embed {
+  padding: 12px 14px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-primary-alt);
+}
+
+.sb-embed-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.sb-embed-title {
+  font-weight: var(--font-semibold);
+}
+
+.sb-embed-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+}
+
+/* Contextual header in project / goal / area / resource / person notes */
+.sb-note-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  background: var(--background-primary-alt);
+}
+
+.sb-note-header-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sb-note-header-meta .sb-progress {
+  width: 90px;
+}
+
+.sb-note-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}

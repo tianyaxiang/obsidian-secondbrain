@@ -1,0 +1,274 @@
+/* Chips */
+.sb-chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 0 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--background-modifier-hover);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  line-height: 1.8;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sb-chip.is-accent {
+  background: hsla(var(--interactive-accent-hsl), 0.15);
+  color: var(--text-accent);
+}
+
+.sb-chip.is-success {
+  background: rgba(var(--color-green-rgb), 0.15);
+  color: var(--color-green);
+}
+
+.sb-chip.is-warning {
+  background: rgba(var(--color-orange-rgb), 0.15);
+  color: var(--color-orange);
+}
+
+.sb-chip.is-danger {
+  background: rgba(var(--color-red-rgb), 0.15);
+  color: var(--color-red);
+}
+
+/* A date under a task: clicking it picks another date. */
+/* Coloured chip text at 4.5:1 or more on its tint: no lighter than L 0.48 in light themes, no darker than L 0.72 in
+   dark ones, keeping its hue; Obsidian's colours in dark mode pass as they are. */
+@supports (color: oklch(from red l c h)) {
+  .theme-light .sb-chip.is-accent {
+    color: oklch(from var(--text-accent) min(l, 0.48) c h);
+  }
+
+  .theme-light .sb-chip.is-success {
+    color: oklch(from var(--color-green) min(l, 0.48) c h);
+  }
+
+  .theme-light .sb-chip.is-warning {
+    color: oklch(from var(--color-orange) min(l, 0.48) c h);
+  }
+
+  .theme-light .sb-chip.is-danger {
+    color: oklch(from var(--color-red) min(l, 0.48) c h);
+  }
+
+  .theme-dark .sb-chip.is-accent {
+    color: oklch(from var(--text-accent) max(l, 0.72) c h);
+  }
+
+  .theme-dark .sb-chip.is-success {
+    color: oklch(from var(--color-green) max(l, 0.72) c h);
+  }
+
+  .theme-dark .sb-chip.is-warning {
+    color: oklch(from var(--color-orange) max(l, 0.72) c h);
+  }
+
+  .theme-dark .sb-chip.is-danger {
+    color: oklch(from var(--color-red) max(l, 0.72) c h);
+  }
+}
+
+.sb-chip.is-date {
+  cursor: pointer;
+}
+
+.sb-chip.is-date:hover {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.sb-chip.is-date:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 1px;
+}
+
+/* Tasks */
+.sb-task-list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Notes are sorted by recency, so they can flow into columns on wide panes. */
+.sb-note-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  column-gap: 16px;
+}
+
+.sb-task,
+.sb-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: var(--radius-s);
+}
+
+.sb-task:hover,
+.sb-note:hover {
+  background: var(--background-modifier-hover);
+}
+
+.sb-task-check {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* Processing several inbox items at once */
+.sb-select-check {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.sb-task.is-selected,
+.sb-note.is-selected {
+  background: hsla(var(--interactive-accent-hsl), 0.1);
+}
+
+.sb-batch-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 6px 8px;
+  border-radius: var(--radius-s);
+  background: var(--background-secondary);
+}
+
+.sb-batch-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.sb-batch-count {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.sb-batch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.sb-task-body,
+.sb-note-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.sb-task-text {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.sb-task.is-done .sb-task-text {
+  color: var(--text-faint);
+  text-decoration: line-through;
+}
+
+/* A task waiting for another one to be done. */
+.sb-task.is-blocked .sb-task-text {
+  color: var(--text-muted);
+}
+
+.sb-task-meta,
+.sb-note-meta,
+.sb-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.sb-task-actions,
+.sb-note-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2px;
+}
+
+/* Row actions appear on hover where there is a mouse; touch screens always show them. */
+@media (hover: hover) {
+  .sb-task-actions,
+  .sb-note-actions {
+    opacity: 0;
+  }
+
+  .sb-task:hover .sb-task-actions,
+  .sb-task:focus-within .sb-task-actions,
+  .sb-note:hover .sb-note-actions,
+  .sb-note:focus-within .sb-note-actions {
+    opacity: 1;
+  }
+}
+
+/* Fingers need bigger targets than the mouse for the buttons of rows and cards. */
+.is-mobile
+  :is(.sb-task-actions, .sb-note-actions, .sb-card-header, .sb-card-move)
+  .sb-button.is-icon {
+  justify-content: center;
+  min-width: 36px;
+  min-height: 36px;
+}
+
+/* Notes */
+.sb-note-title,
+.sb-link,
+.sb-card-title {
+  color: var(--text-normal);
+  text-decoration: none;
+}
+
+.sb-note-title:hover,
+.sb-link:hover,
+.sb-card-title:hover {
+  color: var(--text-accent);
+}
+
+.sb-note-time {
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}
+
+/* The first lines of a note, e.g. today's daily note on the home page, rendered as in reading view but compact */
+.sb-excerpt {
+  margin: 6px 0 8px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  overflow-wrap: anywhere;
+}
+
+.sb-excerpt > * {
+  margin-block: 4px;
+}
+
+.sb-excerpt > :first-child {
+  margin-top: 0;
+}
+
+.sb-excerpt > :last-child {
+  margin-bottom: 0;
+}
+
+.sb-excerpt :is(h1, h2, h3, h4, h5, h6) {
+  font-size: 1em;
+}
+
+.sb-excerpt img,
+.sb-excerpt .markdown-embed {
+  max-height: 160px;
+}
+
+.sb-excerpt .markdown-embed {
+  overflow: hidden;
+}

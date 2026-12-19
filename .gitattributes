@@ -1,0 +1,4 @@
+# Sources keep LF line endings on every system, so formatting checks agree on Windows checkouts.
+# Tests that need CRLF write it explicitly in their strings.
+* text=auto eol=lf
+*.png binary

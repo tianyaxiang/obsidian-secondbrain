@@ -1,0 +1,45 @@
+{
+  "name": "obsidian-secondbrain",
+  "version": "0.3.0",
+  "description": "SecondBrain — Obsidian 第二大脑（PARA、任务与我的一天、收件箱整理、每周回顾）",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node tools/cli.mjs dev",
+    "test": "node tools/cli.mjs test",
+    "bench": "node tools/cli.mjs bench",
+    "test:obsidian": "node tools/cli.mjs obsidian",
+    "video": "node tools/cli.mjs video",
+    "lint": "eslint src package.json",
+    "lint:fix": "eslint src package.json --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "build": "tsc -noEmit -skipLibCheck && node tools/cli.mjs build",
+    "build:zip": "pnpm run build && node tools/cli.mjs package",
+    "release": "pnpm run build:zip",
+    "version": "node tools/cli.mjs version && git add manifest.json versions.json",
+    "check": "node tools/cli.mjs check",
+    "deploy:vault": "node tools/cli.mjs deploy",
+    "seed:vault": "node tools/cli.mjs seed"
+  },
+  "engines": {
+    "node": ">=20.15"
+  },
+  "keywords": [],
+  "author": "NeuraPress",
+  "license": "MIT",
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "@eslint/json": "0.14.0",
+    "@types/node": "^22.20.5",
+    "axe-core": "4.14.0",
+    "esbuild": "0.28.2",
+    "eslint": "9.39.5",
+    "eslint-plugin-obsidianmd": "0.4.2",
+    "mp4-muxer": "5.2.2",
+    "obsidian": "1.14.4",
+    "prettier": "3.9.10",
+    "tslib": "2.4.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.72.1"
+  }
+}

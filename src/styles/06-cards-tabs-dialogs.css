@@ -1,0 +1,241 @@
+/* Cards */
+.sb-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 12px;
+}
+
+.sb-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-primary);
+}
+
+.sb-card-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sb-card-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: var(--font-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sb-card .sb-card-meta {
+  margin-top: 0;
+}
+
+.sb-card-hint {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.sb-card-links {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--font-ui-small);
+}
+
+.sb-card > .sb-button {
+  align-self: flex-start;
+  padding: 2px 6px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+}
+
+/* Progress */
+.sb-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sb-progress-track {
+  flex: 1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--background-modifier-border);
+}
+
+.sb-progress-fill {
+  width: var(--sb-progress, 0%);
+  height: 100%;
+  border-radius: 3px;
+  background: var(--interactive-accent);
+}
+
+.sb-progress-label {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tabs */
+.sb-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.sb-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: auto;
+  padding: 4px 10px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  font-size: var(--font-ui-small);
+}
+
+.sb-tab.is-active {
+  border-color: var(--interactive-accent);
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+/* Text on the accent reads at 4.5:1 or more: the selected tab takes a deeper shade of the accent behind white text,
+   whatever accent color is chosen. */
+@supports (color: oklch(from red l c h)) {
+  .sb-tab.is-active {
+    border-color: oklch(from var(--interactive-accent) min(l, 0.5) min(c, 0.2) h);
+    background: oklch(from var(--interactive-accent) min(l, 0.5) min(c, 0.2) h);
+    color: #fff;
+  }
+}
+
+.sb-tab.is-active .sb-count {
+  background: rgba(255, 255, 255, 0.25);
+  color: inherit;
+}
+
+/* Archive */
+.sb-archive summary {
+  margin-bottom: 8px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+/* Weekly review */
+.sb-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sb-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+}
+
+.sb-step-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.sb-step-title {
+  font-weight: var(--font-semibold);
+}
+
+.sb-step.is-done .sb-step-title {
+  color: var(--text-faint);
+  text-decoration: line-through;
+}
+
+.sb-step-description {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+/* Dialogs */
+.sb-subtasks {
+  margin-left: 16px;
+  padding-left: 10px;
+  border-left: 2px solid var(--background-modifier-border);
+}
+
+.sb-search {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.sb-more-button {
+  margin-top: 12px;
+}
+
+/* A day of the calendar is narrow: its "Show more" is a small line under its tasks. */
+.sb-calendar-day .sb-more-button {
+  width: 100%;
+  margin-top: 4px;
+  padding: 2px 4px;
+  font-size: var(--font-ui-smaller);
+}
+
+/* "Show more" for task columns sits below the whole board. */
+.sb-board + .sb-more-button {
+  margin-top: 16px;
+}
+
+.sb-goal-project {
+  min-width: 0;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  padding: 8px;
+}
+
+.sb-goal-project > .sb-card {
+  border: 0;
+}
+
+.sb-modal-description {
+  margin-top: 0;
+  color: var(--text-muted);
+}
+
+/* Project page: tasks by the sections of the project note, and a line to add one. */
+.sb-task-input {
+  margin: 12px 0 4px;
+}
+
+.sb-project-group + .sb-project-group {
+  margin-top: 12px;
+}
+
+.sb-project-heading {
+  margin: 8px 8px 2px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-semibold);
+}
+
+.sb-section .sb-archive {
+  margin-top: 12px;
+}
+
+/* People: their actions in one row, wrapping in a narrow pane. */
+.sb-person-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}

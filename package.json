@@ -1,6 +1,6 @@
 {
   "name": "obsidian-secondbrain",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "SecondBrain — Obsidian 第二大脑（PARA、任务与我的一天、收件箱整理、每周回顾）",
   "main": "main.js",
   "scripts": {

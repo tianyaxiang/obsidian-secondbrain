@@ -1,7 +1,7 @@
 {
   "id": "neurapress-secondbrain",
   "name": "NeuraPress SecondBrain",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "minAppVersion": "1.7.2",
   "description": "PARA-based Second Brain for projects, areas, resources, tasks, My Day, inbox triage, archives, and weekly reviews.",
   "author": "NeuraPress",

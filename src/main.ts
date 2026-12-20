@@ -76,7 +76,8 @@ export default class SecondBrainPlugin extends Plugin {
     }
     this.brain = createSecondBrain(this.app, () => this.settings, {
       save: () => this.saveData(this.settings),
-      formatDate: (date, pattern) => moment(date).format(pattern),
+      formatDate: (date, pattern) =>
+        (moment as unknown as (d: Date) => { format(fmt: string): string })(date).format(pattern),
       onFocusFinished: (task) => {
         const name = displayText(task.description) || task.file.basename;
         const fragment = createFragment((frag) => {

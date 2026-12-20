@@ -169,7 +169,7 @@ export class ParaCatalog {
           email: text(properties.email),
           birthday: birthday || undefined,
           contactEvery: contactInterval(properties.contact_every),
-          lastContact: contacts.length ? contacts.sort().at(-1) : undefined,
+          lastContact: contacts.length ? contacts.sort()[contacts.length - 1] : undefined,
           notes: topic.notes.sort((a, b) => b.stat.mtime - a.stat.mtime),
         };
       }),

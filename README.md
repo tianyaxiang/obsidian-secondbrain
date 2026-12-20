@@ -1,4 +1,4 @@
-# SecondBrain for Obsidian
+# NeuraPress SecondBrain
 
 [![GitHub Release](https://img.shields.io/github/v/release/tianyaxiang/obsidian-secondbrain?style=flat-square)](https://github.com/tianyaxiang/obsidian-secondbrain/releases)
 [![CI](https://img.shields.io/github/actions/workflow/status/tianyaxiang/obsidian-secondbrain/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/tianyaxiang/obsidian-secondbrain/actions/workflows/ci.yml)

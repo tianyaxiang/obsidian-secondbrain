@@ -3,8 +3,8 @@
   "name": "NeuraPress SecondBrain",
   "version": "0.3.0",
   "minAppVersion": "1.7.2",
-  "description": "PARA-based Second Brain for projects, areas, resources, tasks, My Day, inbox triage, archives, and weekly reviews (PARA 第二大脑：项目、任务、收件箱整理与每周回顾).",
+  "description": "PARA-based Second Brain for projects, areas, resources, tasks, My Day, inbox triage, archives, and weekly reviews.",
   "author": "NeuraPress",
-  "authorUrl": "https://neurapress.com",
+  "authorUrl": "https://github.com/tianyaxiang",
   "isDesktopOnly": false
 }

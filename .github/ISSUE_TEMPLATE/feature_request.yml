@@ -1,0 +1,23 @@
+name: Feature Request / 功能建议
+description: Suggest an enhancement or new workflow / 提出新功能或体验优化建议
+labels: ['enhancement']
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Use Case / 使用场景
+      description: What workflow or problem are you trying to solve? / 描述你希望解决的工作流或痛点。
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution / 期望方案
+      description: How should SecondBrain handle this? / 描述你希望插件如何支持。
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context (Optional) / 补充说明（可选）
+      description: Add mockups, references, or examples if any.

@@ -1,0 +1,52 @@
+name: Bug Report / 问题反馈
+description: Report a bug or unexpected behavior / 反馈插件使用中的异常或错误
+labels: ['bug']
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description / 问题描述
+      description: Describe what happened and what you expected. / 请清晰描述遇到的问题及预期行为。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce / 复现步骤
+      placeholder: |
+        1. Open SecondBrain dashboard / 打开 SecondBrain 仪表盘
+        2. Go to ... / 进入……
+        3. Click ... / 点击……
+    validations:
+      required: true
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Plugin Version / 插件版本
+      placeholder: e.g. 0.3.0
+    validations:
+      required: true
+  - type: input
+    id: obsidian-version
+    attributes:
+      label: Obsidian Version / Obsidian 版本
+      placeholder: e.g. 1.7.2
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform / 运行平台
+      options:
+        - macOS
+        - Windows
+        - Linux
+        - iOS / iPadOS
+        - Android
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Screenshots or Console Logs (Optional) / 截图或控制台报错（可选）
+      description: Attach screenshots or DevTools console errors if available.

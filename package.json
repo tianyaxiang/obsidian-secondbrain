@@ -24,7 +24,22 @@
   "engines": {
     "node": ">=20.15"
   },
-  "keywords": [],
+  "keywords": [
+    "obsidian",
+    "obsidian-plugin",
+    "second-brain",
+    "para",
+    "tasks",
+    "productivity"
+  ],
+  "homepage": "https://github.com/tianyaxiang/obsidian-secondbrain#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tianyaxiang/obsidian-secondbrain.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tianyaxiang/obsidian-secondbrain/issues"
+  },
   "author": "NeuraPress",
   "license": "MIT",
   "devDependencies": {
